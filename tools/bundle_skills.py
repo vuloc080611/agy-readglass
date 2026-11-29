@@ -23,6 +23,7 @@ SKILL_BUNDLES: dict[str, dict[str, list[tuple[Path, str]]]] = {
             (ROOT / "tools" / "scaffold_theme.py", "scaffold_theme.py"),
             (ROOT / "tools" / "analyze_wallpaper.py", "analyze_wallpaper.py"),
             (ROOT / "tools" / "install_pack.py", "install_pack.py"),
+            (ROOT / "tools" / "set_wallpaper.py", "set_wallpaper.py"),
             (ROOT / "tools" / "shift_preset.py", "shift_preset.py"),
         ],
         "references": [

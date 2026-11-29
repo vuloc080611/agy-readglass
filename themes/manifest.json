@@ -49,6 +49,14 @@
       "mode": "dark",
       "ornament": false,
       "scheduleHint": "anytime"
+    },
+    {
+      "slug": "violet-dusk",
+      "name": "Violet Dusk",
+      "session": "Wallpaper-ready violet glass",
+      "mode": "dark",
+      "ornament": false,
+      "scheduleHint": "evening"
     }
   ]
 }

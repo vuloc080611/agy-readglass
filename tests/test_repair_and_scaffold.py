@@ -19,6 +19,7 @@ from clearframe_core.schema_validator import validate_themes_collection  # noqa:
 from export_ide_sync import build_ide_customizations  # noqa: E402
 from install_pack import install_pack  # noqa: E402
 from scaffold_theme import scaffold_preset  # noqa: E402
+from set_wallpaper import apply_wallpaper_to_preset  # noqa: E402
 from shift_preset import promote_preset, resolve_preset_for_time  # noqa: E402
 from sync_packs import build_themes_payload  # noqa: E402
 
@@ -26,9 +27,11 @@ from sync_packs import build_themes_payload  # noqa: E402
 class TestPresetsAndTools(unittest.TestCase):
     def test_repo_themes_pass_strict_and_sync(self) -> None:
         themes_path = ROOT / "themes" / "themes.json"
+        manifest = json.loads((ROOT / "themes" / "manifest.json").read_text(encoding="utf-8"))
         data = json.loads(themes_path.read_text(encoding="utf-8"))
         self.assertEqual(list(data.keys())[0], "Deep Ink")
-        self.assertEqual(len(data), 6)
+        self.assertEqual(len(data), len(manifest["presets"]))
+        self.assertIn("Violet Dusk", data)
         self.assertEqual(validate_themes_collection(data), [])
         expected = build_themes_payload(ROOT / "themes", fmt="agy-theme")
         self.assertEqual(data, expected)
@@ -132,7 +135,27 @@ class TestPresetsAndTools(unittest.TestCase):
             self.assertTrue((Path(tmp) / "themes.json.bak").exists())
             reordered = json.loads(target.read_text(encoding="utf-8"))
             self.assertEqual(list(reordered.keys())[0], "Review Split")
-            self.assertEqual(len(reordered), 6)
+            self.assertEqual(len(reordered), len(themes))
+
+    def test_set_wallpaper_attaches_svg_and_matches_accents(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dest_dir = Path(tmp) / "engine_themes"
+            base = json.loads((ROOT / "themes" / "packs" / "deep-ink.json").read_text(encoding="utf-8"))
+            body = {k: v for k, v in base.items() if k != "name"}
+            img_path = ROOT / "themes" / "assets" / "wallpapers" / "violet-mist.svg"
+            updated, report, copied = apply_wallpaper_to_preset(
+                body,
+                "Deep Ink",
+                img_path,
+                dest_dir,
+                match_accents=True,
+            )
+            self.assertTrue(copied.exists())
+            self.assertEqual(updated["wallpaper"], "assets/wallpapers/violet-mist.svg")
+            self.assertTrue(updated["sidebarEnhanceText"])
+            self.assertEqual(updated["primary"], report["recommendedPrimary"])
+            res = audit_preset("Deep Ink", updated)
+            self.assertTrue(res["passed"], res["errors"])
 
     def test_detect_antigravity_paths_cross_platform(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="vm-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0a16"/>
+      <stop offset="55%" stop-color="#141022"/>
+      <stop offset="100%" stop-color="#0a0812"/>
+    </linearGradient>
+    <radialGradient id="vm-glow-1" cx="24%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6c4ab6" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#6c4ab6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vm-glow-2" cx="78%" cy="26%" r="52%">
+      <stop offset="0%" stop-color="#b794f4" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#b794f4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vm-glow-3" cx="62%" cy="82%" r="46%">
+      <stop offset="0%" stop-color="#c06c8e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c06c8e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vm-welcome-scrim" cx="52%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#0c0914" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#0c0914" stop-opacity="0.18"/>
+    </radialGradient>
+    <filter id="vm-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.06 0"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#vm-base)"/>
+  <rect width="1920" height="1080" fill="url(#vm-glow-1)"/>
+  <rect width="1920" height="1080" fill="url(#vm-glow-2)"/>
+  <rect width="1920" height="1080" fill="url(#vm-glow-3)"/>
+  <g fill="none" stroke-opacity="0.14">
+    <path d="M-120,340 C380,580 860,120 1440,420 C1680,540 1860,380 2020,320" stroke="#b794f4" stroke-width="1.6"/>
+    <path d="M-120,760 C440,480 960,880 1520,540 C1760,400 1900,660 2020,700" stroke="#e295b3" stroke-width="1.2"/>
+    <circle cx="1510" cy="240" r="96" stroke="#b794f4" stroke-width="1"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#vm-welcome-scrim)"/>
+  <rect width="1920" height="1080" filter="url(#vm-grain)"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ah-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090b0f"/>
+      <stop offset="60%" stop-color="#11141b"/>
+      <stop offset="100%" stop-color="#080a0d"/>
+    </linearGradient>
+    <radialGradient id="ah-amber" cx="72%" cy="88%" r="58%">
+      <stop offset="0%" stop-color="#e0a45a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e0a45a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ah-slate" cx="22%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#5a6d85" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#5a6d85" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ah-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.80" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#ah-base)"/>
+  <rect width="1920" height="1080" fill="url(#ah-slate)"/>
+  <rect width="1920" height="1080" fill="url(#ah-amber)"/>
+  <g stroke="#e0a45a" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="780" x2="1920" y2="780"/>
+    <line x1="422" y1="0" x2="422" y2="1080"/>
+  </g>
+  <rect width="1920" height="1080" filter="url(#ah-grain)"/>
+</svg>

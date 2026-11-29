@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 686" width="920" height="686" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
-  <rect width="920" height="686" rx="14" fill="#0b0d11"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 896" width="920" height="896" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="920" height="896" rx="14" fill="#0b0d11"/>
   <text x="20" y="28" fill="#cbd5e1" font-size="13" font-weight="600">Clearframe Presets — Auto-rendered Swatches &amp; Live WCAG/APCA Scores</text>
   <g transform="translate(20, 44)">
     <rect width="430" height="192" rx="12" fill="#0a0c10" stroke="#463725" stroke-width="1.2"/>
@@ -138,5 +138,28 @@
     <text x="138" y="131" fill="#e5ede9" font-size="10" font-family="ui-monospace, Consolas, monospace">def check(ink, glass): return aa_pass</text>
     <rect x="128" y="148" width="144" height="22" rx="11" fill="#101915" stroke="#194431"/>
     <text x="140" y="163" fill="#e5ede9" font-size="10" font-weight="600">AI 15.9:1 | Lc -94</text>
+  </g>
+  <g transform="translate(20, 674)">
+    <rect width="430" height="192" rx="12" fill="#100d18" stroke="#493b63" stroke-width="1.2"/>
+    <rect x="8" y="8" width="96" height="176" rx="8" fill="#120e1a" stroke="#312844" stroke-width="1"/>
+    <circle cx="22" cy="24" r="5" fill="#b794f4"/>
+    <circle cx="36" cy="24" r="5" fill="#e295b3"/>
+    <text x="18" y="48" fill="#ece7f3" font-size="11.5" font-weight="700">Violet Dusk</text>
+    <text x="18" y="64" fill="#c2bad2" font-size="9.5">DARK</text>
+    <rect x="18" y="78" width="76" height="8" rx="4" fill="#ece7f3" fill-opacity="0.22"/>
+    <rect x="18" y="94" width="60" height="7" rx="3.5" fill="#c2bad2" fill-opacity="0.35"/>
+    <rect x="18" y="108" width="68" height="7" rx="3.5" fill="#c2bad2" fill-opacity="0.28"/>
+    <rect x="18" y="152" width="76" height="22" rx="6" fill="#1b1527" stroke="#312844"/>
+    <text x="26" y="166" fill="#ece7f3" font-size="9" font-weight="600">SB 15.7:1</text>
+    <rect x="116" y="12" width="302" height="44" rx="8" fill="#1f172d" stroke="#493b63" stroke-width="1"/>
+    <text x="128" y="30" fill="#ece7f3" font-size="11" font-weight="600">Wallpaper-ready violet glass</text>
+    <text x="128" y="45" fill="#c2bad2" font-size="9.5">User bubble 14.2:1 • #b794f4 / #e295b3</text>
+    <rect x="116" y="64" width="302" height="116" rx="8" fill="#14101c" stroke="#312844" stroke-width="1"/>
+    <text x="128" y="84" fill="#ece7f3" font-size="11.5" font-weight="600">AI Card: readable body &amp; code</text>
+    <text x="128" y="102" fill="#c2bad2" font-size="10">Muted label (10.1:1) • Modal 15.7:1 AAA</text>
+    <rect x="128" y="114" width="276" height="26" rx="6" fill="#100d18" stroke="#312844"/>
+    <text x="138" y="131" fill="#ece7f3" font-size="10" font-family="ui-monospace, Consolas, monospace">def check(ink, glass): return aa_pass</text>
+    <rect x="128" y="148" width="144" height="22" rx="11" fill="#1b1527" stroke="#493b63"/>
+    <text x="140" y="163" fill="#ece7f3" font-size="10" font-weight="600">AI 15.5:1 | Lc -93</text>
   </g>
 </svg>
