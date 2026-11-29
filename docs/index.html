@@ -312,6 +312,81 @@
       padding: 4px 6px;
       font-size: 0.78rem;
     }
+    .wp-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--studio-border);
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .view-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 0;
+      color: var(--studio-muted);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: rgba(224, 164, 90, 0.22);
+      color: var(--studio-ink);
+    }
+    .welcome-stage {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      padding-top: 84px;
+      gap: 20px;
+    }
+    .welcome-center {
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .welcome-greeting {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    .welcome-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    .welcome-composer {
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: auto;
+    }
+    .welcome-frame-bar {
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .welcome-input-body {
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -369,13 +444,25 @@
 
       <div class="section">
         <div class="section-title"><span data-i18n="secWp">3. Wallpaper Zones &amp; Vision</span></div>
+        <div class="wp-presets-row">
+          <button class="btn btn-sm" id="btn-wp-violet" type="button">Violet Mist</button>
+          <button class="btn btn-sm" id="btn-wp-amber" type="button">Amber Horizon</button>
+          <button class="btn btn-sm" id="btn-wp-paper" type="button">Paper Sage</button>
+        </div>
         <div class="row">
           <input type="file" id="wp-upload" accept="image/*" style="font-size:0.74rem;max-width:215px;" />
           <button class="btn btn-sm" id="wp-clear" type="button" data-i18n="btnClear">Clear</button>
         </div>
+        <div class="row">
+          <span><span data-i18n="lblScrim">Scrim Darkness</span> (<span id="lbl-scrim">0.54</span>)</span>
+          <input type="range" id="rng-scrim" min="0.20" max="0.82" step="0.02" />
+        </div>
         <div class="zone-box" id="wp-zone-box">
           <div id="wp-zone-text"></div>
-          <button class="btn btn-sm btn-primary btn-center" id="btn-wp-autofix" type="button" data-i18n="btnWpFix">Auto-Fix Alpha for Wallpaper</button>
+          <div class="actions">
+            <button class="btn btn-sm btn-primary btn-center" id="btn-wp-autofix" type="button" data-i18n="btnWpFix">Auto-Fix Alpha</button>
+            <button class="btn btn-sm btn-center" id="btn-wp-accents" type="button" data-i18n="btnWpAccents">Match Accents</button>
+          </div>
         </div>
         <div class="row" style="margin-top:8px;">
           <span data-i18n="lblVision">Vision / Environment</span>
@@ -434,7 +521,13 @@
     <main class="stage-wrap">
       <div class="stage-note">
         <span data-i18n="stageNote">Interactive Preview Studio (static simulation — apply real themes via <code>agy-theme build</code>)</span>
-        <span id="concept-display"></span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="view-switch" role="group" aria-label="Preview view switch">
+            <button type="button" class="view-btn active" id="view-chat-btn" data-i18n="btnViewChat">Chat View</button>
+            <button type="button" class="view-btn" id="view-welcome-btn" data-i18n="btnViewWelcome">Welcome View</button>
+          </div>
+          <span id="concept-display"></span>
+        </div>
       </div>
 
       <div class="app-frame" id="app-frame">
@@ -454,6 +547,7 @@
             </nav>
 
             <section class="app-canvas" id="app-canvas">
+              <div id="chat-stage" style="display:flex;flex-direction:column;gap:14px;flex:1;">
               <div class="user-bubble" id="user-bubble" data-i18n="sampleUser">
                 Check Vietnamese diacritics (ệ, ợ, ẫ, ữ) and PR diff separation for a full coding session.
               </div>
@@ -495,6 +589,28 @@
                   <div class="modal-cards">
                     <div class="mini-card" id="mini-card-unselected">Unselected</div>
                     <div class="mini-card" id="mini-card-selected">Selected</div>
+                  </div>
+                </div>
+              </div>
+              </div>
+
+              <div class="welcome-stage" id="welcome-stage">
+                <div class="welcome-center">
+                  <div class="welcome-greeting" id="welcome-greeting">Good to see you. What's next?</div>
+                  <div class="welcome-actions" id="welcome-actions">
+                    <div>• Build me a web app</div>
+                    <div>• Add a Gemini feature to my app</div>
+                    <div>• Bring over my setup from other Agentic Developer Tools</div>
+                  </div>
+                </div>
+                <div class="welcome-composer" id="welcome-composer">
+                  <div class="welcome-frame-bar" id="welcome-frame-bar">
+                    <span class="pill" id="welcome-project-pill">No Project ▾</span>
+                    <span id="welcome-scrim-badge" style="font-size:0.72rem;">Welcome Scrim Ready</span>
+                  </div>
+                  <div class="welcome-input-body" id="welcome-input-body">
+                    <div id="welcome-placeholder">Ask anything, @ to mention, / for actions</div>
+                    <div style="font-size:0.74rem;" id="welcome-model">Clearframe • Readability AA/AAA</div>
                   </div>
                 </div>
               </div>
@@ -804,7 +920,9 @@
         lblAiAlpha: "AI Card Alpha",
         secWp: "3. Wallpaper Zones & Vision",
         btnClear: "Clear",
-        btnWpFix: "Auto-Fix Alpha for Wallpaper",
+        lblScrim: "Scrim Darkness",
+        btnWpFix: "Auto-Fix Alpha",
+        btnWpAccents: "Match Accents",
         lblVision: "Vision / Environment",
         secMetrics: "4. Live WCAG 2.1 & APCA Telemetry",
         secRescue: "5. Rescue Existing themes.json",
@@ -817,6 +935,8 @@
         btnDlPack: "Download .json",
         btnCopyIde: "Copy IDE Colors",
         btnCopyPrompt: "Copy Skill Prompt",
+        btnViewChat: "Chat View",
+        btnViewWelcome: "Welcome View",
         stageNote: "Interactive Preview Studio (static simulation — apply real themes via <code>agy-theme build</code>)",
         sampleUser: "Check Vietnamese diacritics (ệ, ợ, ẫ, ữ) and PR diff separation for a full coding session.",
         sampleAi: "Balanced card opacity over <code>overlayRgb</code> keeps body copy and Vietnamese diacritics crisp without dark-mode halation.",
@@ -832,7 +952,9 @@
         lblAiAlpha: "Độ đục Thẻ AI",
         secWp: "3. Ảnh nền & Giả lập Thị giác",
         btnClear: "Xóa ảnh",
-        btnWpFix: "Tự nâng Alpha chống chói",
+        lblScrim: "Độ tối lớp phủ Scrim",
+        btnWpFix: "Nâng Alpha",
+        btnWpAccents: "Hút màu ảnh",
         lblVision: "Thị giác / Màn hình",
         secMetrics: "4. Số đo WCAG 2.1 & APCA trực tiếp",
         secRescue: "5. Cứu file themes.json có sẵn",
@@ -845,6 +967,8 @@
         btnDlPack: "Tải về .json",
         btnCopyIde: "Copy màu IDE",
         btnCopyPrompt: "Copy lệnh Skill",
+        btnViewChat: "Khung Chat",
+        btnViewWelcome: "Màn hình chờ",
         stageNote: "Studio xem trước (mô phỏng web tĩnh — áp dụng vào app thật bằng <code>agy-theme build</code>)",
         sampleUser: "Kiểm tra giúp tôi độ nét chữ tiếng Việt có dấu (ệ, ợ, ẫ, ữ) và tách lớp diff khi review PR cả buổi.",
         sampleAi: "Độ đục thẻ cân bằng trên <code>overlayRgb</code> giúp chữ tiếng Việt sắc nét và không bị quầng sáng (halation).",
@@ -852,7 +976,20 @@
       }
     };
 
+    const BUILTIN_WALLPAPERS = {
+      "assets/wallpapers/violet-mist.svg": "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d0a16"/><stop offset="55%" stop-color="#141022"/><stop offset="100%" stop-color="#0a0812"/></linearGradient><radialGradient id="g1" cx="24%" cy="22%" r="48%"><stop offset="0%" stop-color="#6c4ab6" stop-opacity="0.50"/><stop offset="100%" stop-color="#6c4ab6" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="78%" cy="26%" r="52%"><stop offset="0%" stop-color="#b794f4" stop-opacity="0.34"/><stop offset="100%" stop-color="#b794f4" stop-opacity="0"/></radialGradient><radialGradient id="g3" cx="62%" cy="82%" r="46%"><stop offset="0%" stop-color="#c06c8e" stop-opacity="0.30"/><stop offset="100%" stop-color="#c06c8e" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="720" fill="url(#b)"/><rect width="1200" height="720" fill="url(#g1)"/><rect width="1200" height="720" fill="url(#g2)"/><rect width="1200" height="720" fill="url(#g3)"/><path d="M-60,240 C260,420 560,80 940,300 C1080,380 1160,280 1260,240" fill="none" stroke="#b794f4" stroke-opacity="0.18" stroke-width="1.6"/></svg>'
+      ),
+      "assets/wallpapers/amber-horizon.svg": "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090b0f"/><stop offset="60%" stop-color="#11141b"/><stop offset="100%" stop-color="#080a0d"/></linearGradient><radialGradient id="g1" cx="72%" cy="86%" r="58%"><stop offset="0%" stop-color="#e0a45a" stop-opacity="0.32"/><stop offset="100%" stop-color="#e0a45a" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="22%" cy="20%" r="50%"><stop offset="0%" stop-color="#5a6d85" stop-opacity="0.26"/><stop offset="100%" stop-color="#5a6d85" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="720" fill="url(#b)"/><rect width="1200" height="720" fill="url(#g2)"/><rect width="1200" height="720" fill="url(#g1)"/></svg>'
+      ),
+      "assets/wallpapers/paper-sage.svg": "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720"><defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7f4ee"/><stop offset="55%" stop-color="#eef2ec"/><stop offset="100%" stop-color="#e5ede6"/></linearGradient><radialGradient id="g1" cx="76%" cy="22%" r="52%"><stop offset="0%" stop-color="#1f6b45" stop-opacity="0.15"/><stop offset="100%" stop-color="#1f6b45" stop-opacity="0"/></radialGradient><radialGradient id="g2" cx="24%" cy="80%" r="48%"><stop offset="0%" stop-color="#8d5a2b" stop-opacity="0.12"/><stop offset="100%" stop-color="#8d5a2b" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="720" fill="url(#b)"/><rect width="1200" height="720" fill="url(#g1)"/><rect width="1200" height="720" fill="url(#g2)"/></svg>'
+      )
+    };
+
     let currentLang = "en";
+    let previewView = "chat";
     let currentName = Object.keys(INITIAL_PRESETS)[0] || "Deep Ink";
     let state = JSON.parse(JSON.stringify(INITIAL_PRESETS[currentName] || {}));
     let wallpaperUrl = "";
@@ -1138,11 +1275,120 @@
       document.getElementById("pick-secondary").value = state.secondary || "#93a0b0";
       document.getElementById("rng-sb-a").value = parseRgba(state.sidebarBg)[3];
       document.getElementById("rng-ai-a").value = parseRgba(state.aiCardBg)[3];
+      const scrimVal = typeof state.scrimOpacity === "number" ? state.scrimOpacity : 0.52;
+      document.getElementById("rng-scrim").value = scrimVal;
+      document.getElementById("lbl-scrim").textContent = scrimVal.toFixed(2);
       document.getElementById("btn-mode-toggle").textContent = state.isLight ? "Light" : "Dark";
+    }
+
+    function resolveActiveWallpaperUrl() {
+      if (wallpaperUrl) return wallpaperUrl;
+      if (state.wallpaper && BUILTIN_WALLPAPERS[state.wallpaper]) return BUILTIN_WALLPAPERS[state.wallpaper];
+      return "";
+    }
+
+    function extractPaletteOklchFromPixels(pixels, isLight) {
+      const bins = {};
+      for (const px of pixels) {
+        const [L, C, h] = srgbToOklch(px);
+        if (L < 0.18 || L > 0.92 || C < 0.04) continue;
+        const bin = Math.floor(h / 15) % 24;
+        const w = C * (1.0 - Math.abs(L - 0.58));
+        if (!bins[bin]) bins[bin] = [];
+        bins[bin].push([w, L, C, h]);
+      }
+      const keys = Object.keys(bins);
+      if (!keys.length) return isLight ? ["#1f6b45", "#8d5a2b"] : ["#e0a45a", "#93a0b0"];
+      const score = arr => arr.reduce((s, e) => s + e[0], 0);
+      const toHexHue = arr => {
+        const tot = score(arr) || 1;
+        const avgL = arr.reduce((s, e) => s + e[0] * e[1], 0) / tot;
+        const avgC = arr.reduce((s, e) => s + e[0] * e[2], 0) / tot;
+        const sinH = arr.reduce((s, e) => s + e[0] * Math.sin(e[3] * Math.PI / 180), 0) / tot;
+        const cosH = arr.reduce((s, e) => s + e[0] * Math.cos(e[3] * Math.PI / 180), 0) / tot;
+        const avgH = ((Math.atan2(sinH, cosH) * 180 / Math.PI) + 360) % 360;
+        const safeL = isLight ? clamp(avgL, 0.42, 0.56) : clamp(avgL, 0.64, 0.78);
+        const safeC = Math.min(Math.max(0.06, avgC), 0.145);
+        return [rgbToHex(oklchToSrgb(safeL, safeC, avgH)), avgH];
+      };
+      const ranked = keys.map(k => bins[k]).sort((a, b) => score(b) - score(a));
+      const [priHex, priH] = toHexHue(ranked[0]);
+      let secHex = null;
+      for (const arr of ranked.slice(1)) {
+        const [cHex, cH] = toHexHue(arr);
+        const diff = Math.abs(((cH - priH + 180) % 360) - 180);
+        if (diff >= 35) { secHex = cHex; break; }
+      }
+      if (!secHex) {
+        secHex = rgbToHex(oklchToSrgb(isLight ? 0.50 : 0.72, 0.08, (priH + 42) % 360));
+      }
+      return [priHex, secHex];
+    }
+
+    function analyzeImageForZones(srcUrl, isBuiltin = false) {
+      const img = new Image();
+      img.onload = () => {
+        const w = 100, h = 60, splitX = 22;
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const data = ctx.getImageData(0, 0, w, h).data;
+        const sbPx = [], chPx = [], welPx = [], allPx = [];
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const px = [data[idx], data[idx+1], data[idx+2]];
+            allPx.push(px);
+            if (x < splitX) sbPx.push([relLum(px), px]);
+            else {
+              chPx.push([relLum(px), px]);
+              if (x < 85 && y >= 21 && y < 55) welPx.push([relLum(px), px]);
+            }
+          }
+        }
+        sbPx.sort((a,b) => a[0] - b[0]);
+        chPx.sort((a,b) => a[0] - b[0]);
+        welPx.sort((a,b) => a[0] - b[0]);
+        const pickIdx = (arr, q) => arr[Math.max(0, Math.min(arr.length-1, Math.floor(q*(arr.length-1))))][1];
+        const sbHot = state.isLight ? pickIdx(sbPx, 0.10) : pickIdx(sbPx, 0.90);
+        const chHot = state.isLight ? pickIdx(chPx, 0.10) : pickIdx(chPx, 0.90);
+        const welHot = state.isLight ? pickIdx(welPx, 0.10) : pickIdx(welPx, 0.90);
+        if (!isBuiltin) {
+          const rAvg = allPx.reduce((s,p)=>s+p[0],0)/allPx.length;
+          const gAvg = allPx.reduce((s,p)=>s+p[1],0)/allPx.length;
+          const bAvg = allPx.reduce((s,p)=>s+p[2],0)/allPx.length;
+          state.overlayRgb = `${Math.round(rAvg)}, ${Math.round(gAvg)}, ${Math.round(bAvg)}`;
+        }
+        const ink = parseRgba(state.uiTextColor);
+        const sbSurf = parseRgba(state.sidebarBg), chSurf = parseRgba(state.aiCardBg);
+        const scrimSurf = state.isLight ? [244, 241, 234] : [12, 14, 18];
+        const minAlpha = (surf, hot, floor) => {
+          for (let a = floor; a <= 0.99; a += 0.02) {
+            if (ratio(ink, blendOver([surf[0],surf[1],surf[2],a], hot)) >= 4.5) return Number(a.toFixed(2));
+          }
+          return 0.98;
+        };
+        const [pri, sec] = extractPaletteOklchFromPixels(allPx, Boolean(state.isLight));
+        wpZoneReport = {
+          sbMin: minAlpha(sbSurf, sbHot, 0.82),
+          chMin: minAlpha(chSurf, chHot, 0.84),
+          scrimMin: Math.min(0.82, Math.max(0.35, minAlpha(scrimSurf, welHot, 0.35))),
+          sbHot, chHot, welHot, pri, sec
+        };
+        document.getElementById("wp-zone-box").style.display = "flex";
+        document.getElementById("wp-zone-text").textContent =
+          `SB min ${wpZoneReport.sbMin.toFixed(2)} | AI min ${wpZoneReport.chMin.toFixed(2)} | Welcome Scrim min ${wpZoneReport.scrimMin.toFixed(2)} | OKLCH ${pri}/${sec}`;
+        render();
+      };
+      img.src = srcUrl;
     }
 
     function selectPreset(name) {
       currentName = name;
+      if (wallpaperUrl) { URL.revokeObjectURL(wallpaperUrl); wallpaperUrl = ""; }
+      wpZoneReport = null;
+      document.getElementById("wp-zone-box").style.display = "none";
       state = JSON.parse(JSON.stringify(INITIAL_PRESETS[name]));
       document.querySelectorAll("#preset-buttons .btn").forEach(b => b.classList.toggle("active", b.dataset.name === name));
       syncControlInputs();
@@ -1158,10 +1404,53 @@
       document.getElementById("concept-display").textContent = state.concept || "";
       document.getElementById("btn-mode-toggle").textContent = state.isLight ? "Light" : "Dark";
 
+      const scrimVal = typeof state.scrimOpacity === "number" ? state.scrimOpacity : 0.52;
+      document.getElementById("lbl-scrim").textContent = scrimVal.toFixed(2);
+      document.getElementById("rng-scrim").value = scrimVal;
+
+      const activeWpUrl = resolveActiveWallpaperUrl();
       const frame = document.getElementById("app-frame");
-      frame.style.background = wallpaperUrl
-        ? `url("${wallpaperUrl}") center / cover no-repeat`
+      frame.style.background = activeWpUrl
+        ? `url("${activeWpUrl}") center / cover no-repeat`
         : (state.pureBg || `rgb(${state.overlayRgb})`);
+
+      const scrimEl = document.getElementById("app-scrim");
+      if (activeWpUrl) {
+        const sRgb = state.isLight ? "244, 241, 234" : "10, 12, 16";
+        scrimEl.style.background = `radial-gradient(circle at 52% 62%, rgba(${sRgb}, ${scrimVal.toFixed(2)}) 0%, rgba(${sRgb}, ${Math.min(0.88, scrimVal + 0.14).toFixed(2)}) 100%)`;
+      } else {
+        scrimEl.style.background = "transparent";
+      }
+
+      document.getElementById("chat-stage").style.display = previewView === "chat" ? "flex" : "none";
+      document.getElementById("welcome-stage").style.display = previewView === "welcome" ? "flex" : "none";
+      document.getElementById("view-chat-btn").classList.toggle("active", previewView === "chat");
+      document.getElementById("view-welcome-btn").classList.toggle("active", previewView === "welcome");
+
+      const wg = document.getElementById("welcome-greeting");
+      const wa = document.getElementById("welcome-actions");
+      wg.style.color = state.uiTextColor;
+      wa.style.color = state.uiTextColor;
+      if (state.isLight) {
+        wg.style.textShadow = "none";
+        wa.style.textShadow = "none";
+      } else {
+        wg.style.textShadow = "0 1px 4px rgba(0, 0, 0, 0.55)";
+        wa.style.textShadow = "0 1px 3px rgba(0, 0, 0, 0.55)";
+      }
+      const wComp = document.getElementById("welcome-composer");
+      wComp.style.border = `1px solid ${state.borderColor}`;
+      const wBar = document.getElementById("welcome-frame-bar");
+      wBar.style.background = state.frameBg;
+      wBar.style.color = state.uiTextColor;
+      const wPill = document.getElementById("welcome-project-pill");
+      wPill.style.background = state.pillBg;
+      wPill.style.color = state.pillTextColor || state.uiTextColor;
+      wPill.style.border = `1px solid ${state.pillBorder}`;
+      const wBody = document.getElementById("welcome-input-body");
+      wBody.style.background = state.inputCardBg || state.bg;
+      wBody.style.color = state.textColor;
+      document.getElementById("welcome-model").style.color = state.uiMutedColor;
 
       const hdr = document.getElementById("app-header");
       hdr.style.background = state.headerBg;
@@ -1230,12 +1519,19 @@
       const muLc = apcaLc(mutedInk, aiM.blended);
       const glowA = parseRgba(state.glow)[3];
 
+      const scrimBase = state.isLight ? [244, 241, 234] : [12, 14, 18];
+      const scrimBlend = blendOver([...scrimBase, scrimVal], ov);
+      const welR = ratio(uiInk, scrimBlend);
+      const welLc = apcaLc(uiInk, scrimBlend);
+      document.getElementById("welcome-scrim-badge").textContent = `Welcome ${welR.toFixed(1)}:1`;
+
       const items = [
         ["Sidebar (>=4.5)", sbM.ratio, sbM.lc, 4.5, false],
         ["AI Card (>=4.5)", aiM.ratio, aiM.lc, 4.5, false],
         ["Modal (>=7.0)", mdM.ratio, mdM.lc, 7.0, false],
         ["User Bubble", bgM.ratio, bgM.lc, 4.5, false],
         ["Muted AI (>=4.5)", muR, muLc, 4.5, false],
+        ["Welcome Scrim (>=4.5)", welR, welLc, 4.5, false],
         ["Glow Alpha <=0.18", glowA, null, 0.18, true],
       ];
 
@@ -1343,6 +1639,8 @@
 
     document.getElementById("lang-en").onclick = () => setLanguage("en");
     document.getElementById("lang-vi").onclick = () => setLanguage("vi");
+    document.getElementById("view-chat-btn").onclick = () => { previewView = "chat"; render(); };
+    document.getElementById("view-welcome-btn").onclick = () => { previewView = "welcome"; render(); };
 
     document.getElementById("btn-mode-toggle").onclick = () => {
       applyOklchHarmony(document.getElementById("pick-primary").value, document.getElementById("pick-secondary").value, !state.isLight);
@@ -1354,12 +1652,27 @@
     document.getElementById("pick-secondary").oninput = e => { state.secondary = e.target.value; render(); };
     document.getElementById("rng-sb-a").oninput = e => { state.sidebarBg = setAlpha(state.sidebarBg, parseFloat(e.target.value)); render(); };
     document.getElementById("rng-ai-a").oninput = e => { state.aiCardBg = setAlpha(state.aiCardBg, parseFloat(e.target.value)); render(); };
+    document.getElementById("rng-scrim").oninput = e => { state.scrimOpacity = parseFloat(e.target.value); render(); };
     document.getElementById("chk-cvd-diff").onchange = () => render();
 
     document.getElementById("sim-mode").onchange = e => {
       const frame = document.getElementById("app-frame");
       frame.className = "app-frame" + (e.target.value !== "none" ? " " + e.target.value : "");
     };
+
+    function selectBuiltinWallpaper(relPath) {
+      if (wallpaperUrl) { URL.revokeObjectURL(wallpaperUrl); wallpaperUrl = ""; }
+      state.wallpaper = relPath;
+      state.sidebarEnhanceText = true;
+      if (typeof state.scrimOpacity !== "number") state.scrimOpacity = 0.54;
+      analyzeImageForZones(BUILTIN_WALLPAPERS[relPath], true);
+      syncControlInputs();
+      render();
+    }
+
+    document.getElementById("btn-wp-violet").onclick = () => selectBuiltinWallpaper("assets/wallpapers/violet-mist.svg");
+    document.getElementById("btn-wp-amber").onclick = () => selectBuiltinWallpaper("assets/wallpapers/amber-horizon.svg");
+    document.getElementById("btn-wp-paper").onclick = () => selectBuiltinWallpaper("assets/wallpapers/paper-sage.svg");
 
     document.getElementById("wp-upload").onchange = e => {
       const file = e.target.files[0];
@@ -1368,73 +1681,46 @@
       wallpaperUrl = URL.createObjectURL(file);
       state.wallpaper = file.name;
       state.sidebarEnhanceText = true;
-      const img = new Image();
-      img.onload = () => {
-        const w = 100, h = 60, splitX = 22;
-        const c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-        const data = ctx.getImageData(0, 0, w, h).data;
-        const sbPx = [], chPx = [], allPx = [];
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const px = [data[idx], data[idx+1], data[idx+2]];
-            allPx.push(px);
-            if (x < splitX) sbPx.push([relLum(px), px]); else chPx.push([relLum(px), px]);
-          }
-        }
-        sbPx.sort((a,b) => a[0] - b[0]);
-        chPx.sort((a,b) => a[0] - b[0]);
-        const pickIdx = (arr, q) => arr[Math.max(0, Math.min(arr.length-1, Math.floor(q*(arr.length-1))))][1];
-        const sbHot = state.isLight ? pickIdx(sbPx, 0.10) : pickIdx(sbPx, 0.90);
-        const chHot = state.isLight ? pickIdx(chPx, 0.10) : pickIdx(chPx, 0.90);
-        const rAvg = allPx.reduce((s,p)=>s+p[0],0)/allPx.length;
-        const gAvg = allPx.reduce((s,p)=>s+p[1],0)/allPx.length;
-        const bAvg = allPx.reduce((s,p)=>s+p[2],0)/allPx.length;
-        state.overlayRgb = `${Math.round(rAvg)}, ${Math.round(gAvg)}, ${Math.round(bAvg)}`;
-
-        const ink = parseRgba(state.uiTextColor);
-        const sbSurf = parseRgba(state.sidebarBg), chSurf = parseRgba(state.aiCardBg);
-        const minAlpha = (surf, hot, floor) => {
-          for (let a = floor; a <= 0.99; a += 0.02) {
-            if (ratio(ink, blendOver([surf[0],surf[1],surf[2],a], hot)) >= 4.5) return Number(a.toFixed(2));
-          }
-          return 0.98;
-        };
-        wpZoneReport = {
-          sbMin: minAlpha(sbSurf, sbHot, 0.82),
-          chMin: minAlpha(chSurf, chHot, 0.84),
-          sbHot, chHot
-        };
-        const box = document.getElementById("wp-zone-box");
-        box.style.display = "flex";
-        document.getElementById("wp-zone-text").textContent =
-          `Sidebar P90 rgb(${sbHot.join(",")}) -> min alpha ${wpZoneReport.sbMin.toFixed(2)} | Chat P90 rgb(${chHot.join(",")}) -> min alpha ${wpZoneReport.chMin.toFixed(2)}`;
-        render();
-      };
-      img.src = wallpaperUrl;
+      if (typeof state.scrimOpacity !== "number") state.scrimOpacity = 0.54;
+      analyzeImageForZones(wallpaperUrl, false);
     };
 
     document.getElementById("btn-wp-autofix").onclick = () => {
       if (!wpZoneReport) return;
       state.sidebarBg = setAlpha(state.sidebarBg, Math.max(parseRgba(state.sidebarBg)[3], wpZoneReport.sbMin));
       state.aiCardBg = setAlpha(state.aiCardBg, Math.max(parseRgba(state.aiCardBg)[3], wpZoneReport.chMin));
+      state.scrimOpacity = Math.max(typeof state.scrimOpacity === "number" ? state.scrimOpacity : 0.35, wpZoneReport.scrimMin);
       state.sidebarEnhanceText = true;
       syncControlInputs();
       render();
-      notify("Applied P90 wallpaper alpha floor!");
+      notify("Applied 3-zone P90 alpha & Welcome scrim floor!");
+    };
+
+    document.getElementById("btn-wp-accents").onclick = () => {
+      if (!wpZoneReport) return;
+      state.primary = wpZoneReport.pri;
+      state.secondary = wpZoneReport.sec;
+      const pRgb = parseRgba(wpZoneReport.pri);
+      const sRgb = parseRgba(wpZoneReport.sec);
+      state.glow = `rgba(${Math.round(pRgb[0])}, ${Math.round(pRgb[1])}, ${Math.round(pRgb[2])}, 0.14)`;
+      state.secondaryGlow = `rgba(${Math.round(sRgb[0])}, ${Math.round(sRgb[1])}, ${Math.round(sRgb[2])}, 0.10)`;
+      state.frameBg = `linear-gradient(135deg, rgba(${Math.round(pRgb[0])}, ${Math.round(pRgb[1])}, ${Math.round(pRgb[2])}, 0.34) 0%, rgba(${Math.round(sRgb[0])}, ${Math.round(sRgb[1])}, ${Math.round(sRgb[2])}, 0.24) 100%)`;
+      state.borderColor = `rgba(${Math.round(pRgb[0])}, ${Math.round(pRgb[1])}, ${Math.round(pRgb[2])}, 0.34)`;
+      syncControlInputs();
+      render();
+      notify(`Matched OKLCH accents (${wpZoneReport.pri} / ${wpZoneReport.sec})!`);
     };
 
     document.getElementById("wp-clear").onclick = () => {
       if (wallpaperUrl) URL.revokeObjectURL(wallpaperUrl);
       wallpaperUrl = ""; wpZoneReport = null;
       state.wallpaper = "";
+      delete state.scrimOpacity;
       state.overlayRgb = INITIAL_PRESETS[currentName].overlayRgb;
       state.sidebarEnhanceText = INITIAL_PRESETS[currentName].sidebarEnhanceText;
       document.getElementById("wp-upload").value = "";
       document.getElementById("wp-zone-box").style.display = "none";
+      syncControlInputs();
       render();
     };
 
