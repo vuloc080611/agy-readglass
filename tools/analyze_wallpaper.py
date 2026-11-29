@@ -42,10 +42,13 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"Image grid: {report['widthSamples']}x{report['heightSamples']} ({args.mode} mode)")
         print(f"Sidebar Zone (left 22%) P90 RGB : {report['sidebarZone']['p90Rgb']}")
+        print(f"Welcome Zone (center)   P90 RGB : {report['welcomeZone']['p90Rgb']}")
         print(f"Chat Zone   (right 78%) P90 RGB : {report['chatZone']['p90Rgb']}")
         print(f"Recommended overlayRgb          : {report['recommendedOverlayRgb']}")
+        print(f"Recommended scrimOpacity        : {report['recommendedScrimAlpha']:.2f}")
         print(f"Recommended sidebarBg min alpha : {report['recommendedSidebarAlpha']:.2f}")
         print(f"Recommended aiCardBg  min alpha : {report['recommendedAiCardAlpha']:.2f}")
+        print(f"Extracted OKLCH accents         : {report['recommendedPrimary']} / {report['recommendedSecondary']}")
         print(f"sidebarEnhanceText              : {report['sidebarEnhanceText']}")
     return 0
 

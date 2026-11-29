@@ -100,14 +100,29 @@ class TestContrastMath(unittest.TestCase):
     def test_pure_python_png_wallpaper_probe(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             png_path = Path(tmp) / "split.png"
-            # Bright sky on left 22% (sidebar), dark forest on right 78% (chat)
-            _make_test_png(png_path, 40, 20, (240, 240, 240), (20, 26, 22))
+            # Bright sky on left 22% (sidebar), lavender-purple on right 78% (chat)
+            _make_test_png(png_path, 40, 20, (240, 240, 240), (145, 110, 210))
             report = analyze_wallpaper(png_path, mode="dark", allow_os_fallback=False)
             self.assertEqual(report["sidebarZone"]["p90Rgb"], [240, 240, 240])
-            self.assertEqual(report["chatZone"]["p90Rgb"], [20, 26, 22])
+            self.assertEqual(report["welcomeZone"]["p90Rgb"], [145, 110, 210])
+            self.assertEqual(report["chatZone"]["p90Rgb"], [145, 110, 210])
             self.assertGreaterEqual(report["recommendedSidebarAlpha"], 0.82)
             self.assertGreaterEqual(report["recommendedAiCardAlpha"], 0.84)
+            self.assertGreaterEqual(report["recommendedScrimAlpha"], 0.35)
+            self.assertRegex(report["recommendedPrimary"], r"^#[0-9a-f]{6}$")
+            self.assertRegex(report["recommendedSecondary"], r"^#[0-9a-f]{6}$")
             self.assertTrue(report["sidebarEnhanceText"])
+
+    def test_svg_wallpaper_probe_extracts_palette(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "bg.svg"
+            svg_path.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="#141024"/><circle fill="#b794f4"/><circle fill="#e295b3"/></svg>',
+                encoding="utf-8",
+            )
+            report = analyze_wallpaper(svg_path, mode="dark", allow_os_fallback=False)
+            self.assertRegex(report["recommendedPrimary"], r"^#[0-9a-f]{6}$")
+            self.assertNotEqual(report["recommendedPrimary"], report["recommendedSecondary"])
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Safely install or merge a Clearframe pack JSON into a target agy-theme themes.json."""
+"""Safely install or merge a Clearframe pack JSON (and its relative assets) into agy-theme."""
 
 from __future__ import annotations
 
@@ -21,13 +21,49 @@ except ImportError:
     from clearframe_core.contrast_lib import audit_preset
 
 
+def _resolve_asset_source(rel_value: str, pack_path: Path) -> Path | None:
+    """Resolve relative asset path (e.g. assets/lantern-mark.svg) from pack or repo themes dir."""
+    val = rel_value.strip()
+    if not val or val.startswith(("http://", "https://", "data:", "blob:")):
+        return None
+    rel = Path(val)
+    if rel.is_absolute():
+        return rel if rel.exists() else None
+    candidates = [
+        pack_path.parent.parent / rel,  # e.g. themes/packs/x.json -> themes/assets/...
+        pack_path.parent / rel,
+        _REPO_ROOT / "themes" / rel,
+    ]
+    for cand in candidates:
+        if cand.exists() and cand.is_file():
+            return cand
+    return None
+
+
+def _copy_referenced_assets(pack_body: dict[str, Any], pack_path: Path, target_dir: Path, dry_run: bool) -> list[str]:
+    copied: list[str] = []
+    for field in ("sticker", "wallpaper"):
+        raw = str(pack_body.get(field, "") or "").strip()
+        src = _resolve_asset_source(raw, pack_path)
+        if src is None:
+            continue
+        dest = target_dir / Path(raw)
+        if src.resolve() == dest.resolve():
+            continue
+        if not dry_run:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+        copied.append(str(Path(raw).as_posix()))
+    return copied
+
+
 def install_pack(
     pack_path: Path,
     target_path: Path,
     set_default: bool = False,
     dry_run: bool = False,
 ) -> tuple[str, dict[str, Any]]:
-    """Merge pack JSON into target themes.json, creating .bak backup if target exists."""
+    """Merge pack JSON into target themes.json, copying sticker/wallpaper assets and creating .bak."""
     pack = json.loads(pack_path.read_text(encoding="utf-8"))
     if "name" not in pack or not isinstance(pack["name"], str):
         raise ValueError(f"{pack_path} is missing top-level 'name' field")
@@ -63,6 +99,9 @@ def install_pack(
             out_obj = dict(existing)
             out_obj[name] = body
 
+    copied_assets = _copy_referenced_assets(body, pack_path, target_path.parent, dry_run=dry_run)
+    audit["copiedAssets"] = copied_assets
+
     if not dry_run:
         target_path.parent.mkdir(parents=True, exist_ok=True)
         if target_path.exists():
@@ -89,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
 
     action = "Validated (dry-run)" if args.dry_run else "Installed"
     print(f"{action}: {name!r} -> {args.target} (default={args.set_default})")
+    if audit.get("copiedAssets"):
+        print(f"Copied assets: {', '.join(audit['copiedAssets'])}")
     print(f"Contrast sidebar={audit['metrics'].get('sidebarBgRatio')}, aiCard={audit['metrics'].get('aiCardBgRatio')}, modal={audit['metrics'].get('modalBgRatio')}")
     if not args.dry_run:
         print("Next step in your agy-theme engine folder: run `agy-theme build`, then restart Antigravity completely.")

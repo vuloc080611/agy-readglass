@@ -80,10 +80,12 @@ class TestPresetsAndTools(unittest.TestCase):
         }
         repaired, changes = repair_preset("Broken Theme", broken)
         self.assertTrue(len(changes) > 0)
-        # Wallpaper preserved
+        # Wallpaper preserved and scrimOpacity added for bright overlay
         self.assertEqual(repaired["wallpaper"], "user/my-bg.jpg")
+        self.assertIn("scrimOpacity", repaired)
         res = audit_preset("Broken Theme", repaired)
         self.assertTrue(res["passed"], f"Repaired theme still failing: {res['errors']}")
+        self.assertGreaterEqual(res["metrics"]["welcomeScrimRatio"], 4.5)
 
     def test_install_pack_backup_and_default(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -95,6 +97,12 @@ class TestPresetsAndTools(unittest.TestCase):
             updated = json.loads(target.read_text(encoding="utf-8"))
             self.assertEqual(list(updated.keys())[0], "Review Split")
             self.assertIn("Existing", updated)
+
+            # Lantern Hour should also copy assets/lantern-mark.svg automatically
+            lname, laudit = install_pack(ROOT / "themes" / "packs" / "lantern-hour.json", target, set_default=False)
+            self.assertEqual(lname, "Lantern Hour")
+            self.assertIn("assets/lantern-mark.svg", laudit["copiedAssets"])
+            self.assertTrue((Path(tmp) / "assets" / "lantern-mark.svg").exists())
 
     def test_ide_sync_cvd_diff_and_scrollbar(self) -> None:
         pack = json.loads((ROOT / "themes" / "packs" / "deep-ink.json").read_text(encoding="utf-8"))

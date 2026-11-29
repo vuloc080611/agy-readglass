@@ -23,6 +23,7 @@ for _cand in (str(_HERE), str(_REPO_ROOT / "src")):
 try:
     from contrast_lib import (  # type: ignore[import-not-found]
         audit_preset,
+        blend_over,
         clamp,
         contrast_ratio,
         evaluate_surface_stops,
@@ -38,6 +39,7 @@ try:
 except ImportError:
     from clearframe_core.contrast_lib import (
         audit_preset,
+        blend_over,
         clamp,
         contrast_ratio,
         evaluate_surface_stops,
@@ -167,6 +169,19 @@ def repair_preset(name: str, raw_preset: dict[str, Any]) -> tuple[dict[str, Any]
         if "aiCardBg" in p and extract_alpha(p["aiCardBg"]) < 0.84:
             p["aiCardBg"] = _bump_surface_alpha(p["aiCardBg"], 0.86)
             changes.append("Wallpaper detected: raised aiCardBg alpha >= 0.86")
+
+        # Ensure scrimOpacity guarantees >= 4.5 Welcome text over overlayRgb
+        scrim_base = (244.0, 241.0, 234.0) if is_light else (12.0, 14.0, 18.0)
+        cur_scrim = float(p["scrimOpacity"]) if isinstance(p.get("scrimOpacity"), (int, float)) else 0.45
+        scrim_a = clamp(cur_scrim, 0.35, 0.85)
+        while scrim_a < 0.85:
+            blended_wel = blend_over((scrim_base[0], scrim_base[1], scrim_base[2], scrim_a), overlay)
+            if contrast_ratio(ui_rgb, blended_wel) >= 4.5:
+                break
+            scrim_a = min(0.85, round(scrim_a + 0.04, 2))
+        if not isinstance(p.get("scrimOpacity"), (int, float)) or abs(scrim_a - float(p["scrimOpacity"])) > 1e-6:
+            p["scrimOpacity"] = round(scrim_a, 2)
+            changes.append(f"Wallpaper detected: set scrimOpacity={p['scrimOpacity']:.2f} for Welcome text")
 
     # Repair surfaces below AA / AAA
     for field in ("sidebarBg", "aiCardBg", "headerBg", "btnBg", "inputGlassBg", "cardBg", "cardSelectedBg"):

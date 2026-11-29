@@ -542,7 +542,31 @@ def audit_preset(name: str, preset: dict[str, Any], strict_ergo: bool = False) -
                 errors.append(f"Wallpaper active: sidebarBg alpha {sb_alpha:.2f} < 0.82")
         if preset.get("sidebarEnhanceText") is not True:
             errors.append("Wallpaper active: sidebarEnhanceText must be true")
-        # Worst-case white/gray stress telemetry
+        # Welcome scrim & worst-case stress telemetry
+        scrim_raw = preset.get("scrimOpacity")
+        scrim_base = (244.0, 241.0, 234.0) if is_light else (12.0, 14.0, 18.0)
+        scrim_alpha = clamp(float(scrim_raw), 0.0, 0.95) if isinstance(scrim_raw, (int, float)) else 0.50
+        scrim_blended = blend_over((scrim_base[0], scrim_base[1], scrim_base[2], scrim_alpha), overlay)
+        welcome_ratio = contrast_ratio(ui_text_rgb, scrim_blended)
+        metrics["welcomeScrimRatio"] = round(welcome_ratio, 2)
+        metrics["welcomeScrimApca"] = round(apca_lc(ui_text_rgb, scrim_blended), 1)
+        if isinstance(scrim_raw, (int, float)):
+            if welcome_ratio < 4.5:
+                errors.append(f"Wallpaper Welcome scrim contrast {welcome_ratio:.2f} < 4.5 (increase scrimOpacity)")
+        elif welcome_ratio < 4.5:
+            warnings.append(
+                f"Wallpaper Welcome text over overlayRgb at default 0.50 scrim drops to {welcome_ratio:.2f}; set scrimOpacity"
+            )
+
+        if "frameBg" in preset:
+            try:
+                fb_ratio, _, _ = evaluate_surface_stops(ui_text_rgb, preset["frameBg"], scrim_blended)
+                metrics["frameBgRatio"] = round(fb_ratio, 2)
+                if fb_ratio < 3.0:
+                    warnings.append(f"frameBg gradient bright stop drops contrast to {fb_ratio:.2f} behind composer pills")
+            except ValueError:
+                pass
+
         if "sidebarBg" in preset:
             w_sb, _, _ = evaluate_surface_stops(ui_text_rgb, preset["sidebarBg"], (235.0, 235.0, 235.0))
             metrics["worstWhiteSidebarRatio"] = round(w_sb, 2)
