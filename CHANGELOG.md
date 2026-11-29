@@ -2,6 +2,17 @@
 
 All notable changes to **Clearframe (`agy-readglass`)** are documented here.
 
+## [2.0.0] - 2026-11-29
+
+### Added
+- **Preset #7 (`Violet Dusk`) + 3 MIT abstract SVG wallpapers:** bundled `themes/assets/wallpapers/violet-mist.svg`, `amber-horizon.svg`, and `paper-sage.svg` alongside `themes/packs/violet-dusk.json` (`Deep Ink` remains default #1).
+- **3-Zone Wallpaper Probe & OKLCH Accent Extractor (`src/clearframe_core/wallpaper_probe.py`):** pure-Python PNG/BMP/PPM/SVG pixel & gradient parser measuring Sidebar (left 22%), Welcome (center), and Chat (right 78%) zones, computing `recommendedScrimAlpha` and top 2 OKLCH-clamped accents (`C <= 0.145`).
+- **Welcome Scrim Contrast Gate (`src/clearframe_core/contrast_lib.py` & `tools/audit_repair.py`):** validates `uiTextColor` over `scrimOpacity` + `overlayRgb` (`>= 4.5:1`) and checks `frameBg` composer stops when `wallpaper` is set.
+- **`tools/set_wallpaper.py`:** single-command wallpaper attachment with asset copy containment, `--match-accents`, `--scrim`, `--set-default`, `.bak` backup, and AA/AAA enforcement (`install_pack.py` also copies referenced `wallpaper`/`sticker` assets into `assets/`).
+- **`tools/live_apply.py`:** pure-Python RFC 6455 loopback-only (`127.0.0.1`) CDP live injector/previewer (Data URI SVG/PNG embedding, radial Welcome scrim, `--clear` cleanup, zero `backdrop-filter`, zero `app.asar` changes, zero daemon).
+- **Web Studio v2 (`docs/index.html`):** `Chat View | Welcome View` switcher, 3 built-in SVG wallpapers, `Scrim Darkness` slider, `Match Accents` OKLCH button, and live `Welcome Scrim` telemetry.
+- **`SECURITY.md`:** explicit documentation of loopback-only CDP rules, CSP/asar boundaries, and `.bak`/JSONC safety guarantees.
+
 ## [1.1.0] - 2026-11-27
 
 ### Added

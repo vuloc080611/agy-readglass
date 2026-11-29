@@ -15,7 +15,7 @@ Align editor panes, sidebars, tabs, terminal, scrollbars, and diffs with the act
 
 ## Workflow
 
-1. **Select source preset:** Identify which Clearframe preset (`Deep Ink`, `Review Split`, `Lantern Hour`, `Mekong Morning`, `Screenshot Clean`, `Delta Mint`, or custom `pack.json`) the user wants to mirror. Read [ide-tokens.md](./references/ide-tokens.md) for token mapping details.
+1. **Select source preset:** Identify which Clearframe preset (`Deep Ink`, `Review Split`, `Lantern Hour`, `Mekong Morning`, `Screenshot Clean`, `Delta Mint`, `Violet Dusk`, or custom `pack.json`) the user wants to mirror. Read [ide-tokens.md](./references/ide-tokens.md) for token mapping details.
 2. **Generate customizations:** Run:
    ```bash
    python scripts/export_ide_sync.py --preset "<Preset Name>"

@@ -34,6 +34,8 @@ For each 8-bit channel `c` normalized to `c_s = c / 255`:
 | Light theme text luminance (`L(textColor)`, `L(uiTextColor)`) | `<= 0.18` |
 | Glow alpha (`glow`, `secondaryGlow`) | `<= 0.18` |
 | Active wallpaper (`wallpaper != ""`) | `aiCardBg` alpha `>= 0.84`, `sidebarBg` alpha `>= 0.82`, `sidebarEnhanceText: true` |
+| Welcome scrim (`wallpaper != ""` & `scrimOpacity`) | `uiTextColor` over `(scrimBase @ scrimOpacity)` on `overlayRgb` `>= 4.5` (AA) |
+| Composer header / bright-corner stress (`wallpaper != ""`) | Warn if `frameBg` stop `< 3.0` or `#ebebeb` stress-test on `sidebarBg`/`aiCardBg` `< 4.5` |
 
 ## 4. APCA 0.98G & Anti-Halation Ergonomics
 

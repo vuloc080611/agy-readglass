@@ -28,6 +28,7 @@
     "isOrnament": { "type": "boolean" },
     "isLight": { "type": "boolean" },
     "wallpaper": { "type": "string" },
+    "scrimOpacity": { "type": "number", "minimum": 0.0, "maximum": 0.90 },
     "sticker": { "type": "string" },
     "stickerW": { "type": "number" },
     "stickerH": { "type": "number" },

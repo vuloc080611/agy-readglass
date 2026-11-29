@@ -23,6 +23,7 @@ Clearframe uses the flat JSON map compatible with `agy-theme` (first entry is lo
 | `modalBg`, `modalHeaderBg`, `cardBg`, `cardSelectedBg` | rgba | Custom Theme Studio (`Alt+Shift+T`) modal and preset picker cards |
 | `pureBg` | css | Background canvas gradient/color when `wallpaper` is empty |
 | `wallpaper`, `clearBackdrop` | string / bool | Optional background image path (`""` by default) and `clearBackdrop: true` |
+| `scrimOpacity` | number (opt) | Optional Welcome-view radial scrim opacity (`0.0 - 0.90`, default `0.50` when wallpaper active) |
 | `isOrnament`, `isLight` | bool | Ornament toggle and light/dark mode flag |
 | `sticker`, `stickerW`, `stickerH`, `stickerTop`, `stickerRight`, `cornerSvg` | mixed | Optional SVG mark positioning (used only when `isOrnament: true`) |
 | `pillBg`, `pillTextColor`, `pillBorder`, `pillHoverBg` | css | Status chips, model tags, and slash-command pills |

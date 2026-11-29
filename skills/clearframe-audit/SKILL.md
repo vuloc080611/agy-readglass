@@ -27,7 +27,7 @@ Diagnose readability failures in any `themes.json` (including third-party wallpa
    ```
    When the user confirms saving repairs, run with `--in-place --fix` (which automatically creates a `.bak` backup) or `--output <new.json>`.
    - Preserves `wallpaper`, `primary`, `secondary`, and theme personality.
-   - Enables `sidebarEnhanceText: true` and minimum safe opacities when `wallpaper` is set.
+   - Enables `sidebarEnhanceText: true`, calibrates `scrimOpacity`, and raises card/sidebar opacities to safe floors when `wallpaper` is set.
    - Clamps excess `glow` alpha (`> 0.18`) and upgrades failing cards/modals/muted text.
 4. **Verify exit code 0:** Re-run `check_contrast.py --apca --no-sync-check --file <repaired.json>` and confirm every preset passes.
 
