@@ -2,6 +2,12 @@
 
 All notable changes to **Clearframe (`agy-readglass`)** are documented here.
 
+## [2.1.0] - 2026-12-11
+
+### Added
+- **Bilingual Documentation (`README.md` + `README.vi.md`):** Promoted English as the primary `README.md` with a dedicated Vietnamese `README.vi.md` and top-level language switcher.
+- **Cross-Platform CI Matrix (`.github/workflows/validate.yml`):** Expanded validation workflow to run unit tests, pack/skill/swatch sync checks, and the WCAG/APCA contrast gate on both `ubuntu-latest` and `windows-latest` with Node 24 actions runtime enabled.
+
 ## [2.0.0] - 2026-11-29
 
 ### Added
