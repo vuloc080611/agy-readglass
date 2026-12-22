@@ -99,10 +99,13 @@ python tools/export_ide_sync.py --preset "Deep Ink" --cvd-safe
 python tools/doctor.py
 ```
 
-### 5. Đổi preset theo ca làm việc & Hỗ trợ định dạng `mod-v2`
+### 5. Đổi preset theo ca làm việc, So sánh Preset & Xuất CSS/Tailwind
 ```bash
 python tools/shift_preset.py --shift night --target <path-to>/themes.json
 python tools/sync_packs.py --format mod-v2 --output dist/themes-mod-v2.json
+python tools/diff_presets.py "Deep Ink" "Violet Dusk" --markdown
+python tools/export_css_vars.py --all --format css --output dist/clearframe.css
+python tools/export_css_vars.py "Deep Ink" --format tailwind
 ```
 
 ---
