@@ -2,12 +2,12 @@
 
 All notable changes to **Clearframe (`agy-readglass`)** are documented here.
 
-## [Unreleased]
+## [2.2.0] - 2026-12-23
 
 ### Added
 - **Side-by-Side Preset Diff (`tools/diff_presets.py`):** Compare any two Clearframe presets with token diffs and WCAG 2.1, APCA Lc, and CVD separation metric deltas in plain text, `--markdown`, or `--json`.
-- **CSS Custom Properties & Tailwind v4 Exporter (`tools/export_css_vars.py`):** Export any single preset or `--all` presets as `:root[data-clearframe-theme="..."]` CSS variables (`--format css`) or Tailwind CSS v4 `@theme` color tokens (`--format tailwind`).
-- **Tests (`tests/test_diff_and_export.py`):** Unit tests covering preset comparison outputs, error handling, CSS/Tailwind exports, and file output generation.
+- **CSS Custom Properties, Tailwind v4 & W3C Design Tokens Exporter (`tools/export_css_vars.py`):** Export any single preset or `--all` presets as `:root[data-clearframe-theme="..."]` CSS variables (`--format css`), Tailwind CSS v4 `@theme` tokens (`--format tailwind`), or W3C Design Tokens JSON (`--format tokens-json`).
+- **Tests (`tests/test_diff_and_export.py`):** Unit tests covering preset comparison outputs, error handling, CSS/Tailwind/W3C Design Tokens exports, and file output generation.
 
 ## [2.1.0] - 2026-12-11
 

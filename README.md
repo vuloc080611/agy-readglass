@@ -112,6 +112,7 @@ python tools/sync_packs.py --format mod-v2 --output dist/themes-mod-v2.json
 python tools/diff_presets.py "Deep Ink" "Violet Dusk" --markdown
 python tools/export_css_vars.py --all --format css --output dist/clearframe.css
 python tools/export_css_vars.py "Deep Ink" --format tailwind
+python tools/export_css_vars.py "Deep Ink" --format tokens-json --output dist/deep-ink.tokens.json
 ```
 
 ---
