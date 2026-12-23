@@ -102,6 +102,25 @@ def render_tailwind_preset(name: str, body: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def build_w3c_design_tokens(name: str, body: dict[str, Any]) -> dict[str, Any]:
+    """Build a W3C Design Tokens Community Group (DTCG) JSON object for a preset."""
+    color_tokens: dict[str, dict[str, Any]] = {}
+    for src_key, css_var in CSS_TOKEN_MAP:
+        val = body.get(src_key)
+        if isinstance(val, str) and val.strip():
+            token_name = css_var.removeprefix("--cf-")
+            token_type = "color" if not val.startswith("linear-gradient") and not val.startswith("radial-gradient") and not val.startswith("1px ") else "string"
+            color_tokens[token_name] = {
+                "$value": val,
+                "$type": token_type,
+            }
+    return {
+        "$description": body.get("concept", f"Clearframe preset: {name}"),
+        "mode": {"$value": "light" if body.get("isLight") else "dark", "$type": "string"},
+        "tokens": color_tokens,
+    }
+
+
 def _load_presets(themes_path: Path) -> dict[str, dict[str, Any]]:
     data = json.loads(themes_path.read_text(encoding="utf-8"))
     if isinstance(data, dict) and isinstance(data.get("presets"), dict):
@@ -124,9 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--all", action="store_true", help="Export all presets in themes.json")
     parser.add_argument(
         "--format",
-        choices=("css", "tailwind"),
+        choices=("css", "tailwind", "tokens-json"),
         default="css",
-        help="Output format: css (default) or tailwind",
+        help="Output format: css (default), tailwind, or tokens-json (W3C Design Tokens)",
     )
     parser.add_argument(
         "--themes",
@@ -156,14 +175,20 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         selected = [(resolved, presets[resolved])]
 
-    blocks: list[str] = []
-    for idx, (name, body) in enumerate(selected):
-        if args.format == "tailwind":
-            blocks.append(render_tailwind_preset(name, body))
-        else:
-            blocks.append(render_css_preset(name, body, is_default=(idx == 0)))
-
-    rendered = "\n\n".join(blocks) + "\n"
+    if args.format == "tokens-json":
+        payload: dict[str, Any] = {
+            slugify_preset(name): build_w3c_design_tokens(name, body)
+            for name, body in selected
+        }
+        rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    else:
+        blocks: list[str] = []
+        for idx, (name, body) in enumerate(selected):
+            if args.format == "tailwind":
+                blocks.append(render_tailwind_preset(name, body))
+            else:
+                blocks.append(render_css_preset(name, body, is_default=(idx == 0)))
+        rendered = "\n\n".join(blocks) + "\n"
     if args.output is not None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(rendered, encoding="utf-8")

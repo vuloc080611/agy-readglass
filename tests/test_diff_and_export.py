@@ -75,6 +75,16 @@ class TestDiffPresetsAndExportCss(unittest.TestCase):
             self.assertIn('data-clearframe-theme="violet-dusk"', content)
             self.assertIn("color-scheme: light;", content)
 
+        tok_buf = io.StringIO()
+        with redirect_stdout(tok_buf):
+            rc_tok = export_css_vars.main(["Deep Ink", "--format", "tokens-json"])
+        self.assertEqual(rc_tok, 0)
+        tok_data = json.loads(tok_buf.getvalue())
+        self.assertIn("deep-ink", tok_data)
+        self.assertEqual(tok_data["deep-ink"]["mode"]["$value"], "dark")
+        self.assertEqual(tok_data["deep-ink"]["tokens"]["primary"]["$value"], "#e0a45a")
+        self.assertEqual(tok_data["deep-ink"]["tokens"]["primary"]["$type"], "color")
+
 
 if __name__ == "__main__":
     unittest.main()
